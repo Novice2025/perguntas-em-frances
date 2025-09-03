@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterizando as Perguntas em Francês</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A192F;
+            color: #E2E8F0;
+            line-height: 1.6;
+        }
+        .gradient-text-title {
+            background: linear-gradient(90deg, #FF3300, #FFFFCC, #00CCCC, #FF00FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gradient-text-1 {
+            background: linear-gradient(90deg, #FFFFCC, #00CCCC);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gradient-text-2 {
+            background: linear-gradient(90deg, #FF3300, #00CCCC);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gradient-text-3 {
+            background: linear-gradient(90deg, #FF00FF, #FFFFCC);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .lesson-card {
+            background-color: #112240;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1-px rgba(0, 0, 0, 0.06);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn-orange {
+            background-color: #FF3300;
+            color: white;
+        }
+        .btn-magenta {
+            background-color: #FF00FF;
+            color: white;
+        }
+        @keyframes pulse-once {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+        .animate-pulse-once {
+            animation: pulse-once 1.5s ease-in-out infinite;
+        }
+        .word-button, .quiz-option {
+            background-color: #4A5568;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            margin: 0.25rem;
+            user-select: none;
+        }
+        .word-button:hover, .quiz-option:hover {
+            transform: translateY(-2px);
+            background-color: #718096;
+        }
+        .word-button.correct, .quiz-option.correct {
+            background-color: #10B981;
+        }
+        .word-button.incorrect, .quiz-option.incorrect {
+            background-color: #EF4444;
+        }
+        .sentence-container {
+            min-height: 3rem;
+            background-color: #1A202C;
+            border: 2px dashed #4A5568;
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .language-fr {
+            color: #9333ea; /* Purple */
+        }
+        .language-pt {
+            color: #3b82f6; /* Blue */
+        }
+        .language-en {
+            color: #10b981; /* Green */
+        }
+        .highlight-keyword {
+            font-weight: bold;
+            text-decoration: underline;
+            color: #FFD700; /* Gold/Yellow */
+        }
+        .quiz-option.correct { background-color: #10B981; }
+        .quiz-option.incorrect { background-color: #EF4444; }
+        .quiz-option.correct:hover { background-color: #10B981; }
+        .quiz-option.incorrect:hover { background-color: #EF4444; }
+    </style>
+</head>
+<body class="p-6">
+    <div class="max-w-4xl mx-auto space-y-12">
+        <header class="text-center mb-10">
+            <h1 class="text-5xl md:text-6xl font-extrabold leading-tight">
+                <span class="gradient-text-title">Maîtriser les Questions en Français (metrizê lê kestión an françê)</span>
+            </h1>
+            <p class="mt-4 text-lg text-slate-400">
+                Bem-vindo! Eu sou seu professor e estou aqui para tornar o francês fácil para você.
+            </p>
+            <p class="mt-2 text-lg text-slate-300">
+                Olá, queridos brasileiros! Vamos desvendar juntos os segredos das perguntas em francês.
+            </p>
+        </header>
+
+        <!-- Common Mistake Section with Bilingual Dialogue -->
+        <section class="lesson-card space-y-6">
+            <h2 class="text-3xl font-bold"><span class="gradient-text-1">Um Erro Comum Que Precisamos Evitar!</span></h2>
+            
+            <div class="bg-red-900 bg-opacity-30 p-4 rounded-lg border border-red-800">
+                <p class="font-bold text-red-400">❌ Errado: Où tu vas? (u tu vá?) {Onde você vai?} (Tradução direta do português)</p>
+                <p class="font-bold text-green-400">✅ Certo: Où <span class="highlight-keyword">est-ce que</span> (u és que) tu vas? (Mais comum e neutro)</p>
+                <p class="font-bold text-green-400">✅ Certo: Où allez-vous? (u alê-vu?) (muito comum nas conversas formais e quando você não conhece a pessoa - ou mais idoso)</p>
+            </div>
+
+            <p class="text-slate-300 font-bold">Pour les Brésiliens (pur lê brézilien):</p>
+            <div class="text-slate-300 pl-4 border-l-4 border-yellow-400 italic">
+                <p>Eu sei que em <span class="language-pt">Português</span> nós simplesmente mudamos a ordem ou a entonação para fazer perguntas ("Você vai onde?"). Mas em <span class="language-fr">Francês</span> (françê), há regras mais específicas, principalmente na escrita. Vamos aprendê-las para que você soe natural e correto!</p>
+            </div>
+            
+            <p class="text-slate-300 font-bold">La perspective du professeur (la perspectiv du professêr):</p>
+            <div class="text-slate-300 pl-4 border-l-4 border-blue-400 italic">
+                <p>Absolument! En <span class="language-fr">Francês</span> (an françê), il existe trois manières (il exist truá manhiér) de poser une question. Pense nelas como diferentes níveis de formalidade, como roupas para diferentes ocasiões:</p>
+                <ul class="list-disc pl-6 mt-2 space-y-2">
+                    <li><span class="highlight-keyword">L'Intonation</span> (l'intonassión) é a forma mais casual, como uma camiseta e shorts, perfeita para o dia a dia.</li>
+                    <li>O uso de <span class="highlight-keyword">`Est-ce que`</span> (és que) é o padrão <span class="highlight-keyword">neutro</span>, como uma camisa polo. É a escolha mais versátil e segura para a maioria das situações.</li>
+                    <li>A <span class="highlight-keyword">inversão</span> (inverssión) é a forma mais <span class="highlight-keyword">formal</span>, como um terno ou vestido de gala, usada em contextos mais formais.</li>
+                </ul>
+            </div>
+            
+            <p class="text-slate-300 font-bold">For English Speakers:</p>
+            <div class="text-slate-300 pl-4 border-l-4 border-purple-400 italic">
+                <p>In <span class="language-fr">French</span> (françê), there are three main ways to ask a question, from formal to casual. The inversion method is similar to asking a <span class="highlight-keyword">formal</span> question in <span class="language-en">English</span>, like "Are you going?" rather than the more casual, everyday "You're going?". This distinction is key for sounding natural and correct in different contexts.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 1: L'INTONATION (informal) -->
+        <section class="lesson-card space-y-6">
+            <h2 class="text-3xl font-bold"><span class="gradient-text-1">1. <span class="highlight-keyword">L'Intonation</span> (l'intonassión): A Maneira mais <span class="highlight-keyword">Fácil e Rápida</span></span></h2>
+            <p class="text-slate-300">
+                Esta é a maneira mais <span class="highlight-keyword">fácil</span> e mais <span class="highlight-keyword">comum</span> de fazer perguntas. É super <span class="highlight-keyword">rápida</span> e natural, como em **Português**. Você apenas usa uma frase normal, mas a sua voz sobe no final. É perfeita para o dia a dia, com amigos e família.
+            </p>
+            <p class="text-slate-300 font-bold">Quando usar:</p>
+            <ul class="list-disc list-inside pl-4 space-y-2 text-slate-300">
+                <li>Conversas informais com amigos.</li>
+                <li>Mensagens de texto.</li>
+                <li>Em qualquer situação que você queira soar mais casual.</li>
+            </ul>
+            <p class="text-slate-300">
+                **Regra simples:**
+                Use uma frase de declaração, mas com a voz subindo no final.
+            </p>
+            <div class="bg-[#112240] rounded-xl p-6 border border-slate-700">
+                <p class="font-bold text-lg text-[#FFFFCC]">
+                    Exemplos:
+                </p>
+                <div class="mt-4">
+                    <ul class="list-disc list-inside pl-4 mt-2 space-y-2 text-slate-300">
+                        <li>**Frase:** Vous parlez français. (vu parlê françê)</li>
+                        <li>**Pergunta:** Vous parlez français? (vu parlê françê?) (Sua voz sobe no final)</li>
+                        <hr class="my-2 border-slate-700">
+                        <li>**Frase:** Tu aimes le chocolat. (tu êm le chocola)</li>
+                        <li>**Pergunta:** Tu aimes le chocolat? (tu êm le chocola?) (Sua voz sobe no final)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: EST-CE QUE (comum) -->
+        <section class="lesson-card space-y-6">
+            <h2 class="text-3xl font-bold"><span class="gradient-text-2">2. <span class="highlight-keyword">"Est-ce que"</span> (és que): O Padrão Universal</span></h2>
+            <p class="text-slate-300">
+                Esta forma é a mais <span class="highlight-keyword">comum</span> e <span class="highlight-keyword">neutra</span>. Pode ser usada em praticamente qualquer situação, seja <span class="highlight-keyword">formal</span> ou informal, falada ou escrita. É a sua opção "segura", especialmente se você não tem certeza de qual forma usar.
+            </p>
+            <p class="text-slate-300 font-bold">Quando usar:</p>
+            <ul class="list-disc list-inside pl-4 space-y-2 text-slate-300">
+                <li>Com pessoas que você não conhece.</li>
+                <li>Em ambientes de trabalho ou de negócios.</li>
+                <li>Na maioria das conversas do dia a dia.</li>
+            </ul>
+            <div class="bg-[#112240] rounded-xl p-6 border border-slate-700">
+                <p class="font-bold text-lg text-[#FFFFCC] mb-2">
+                    A Regra Simples: <span class="highlight-keyword">Est-ce que</span> (és que) + Sujeito + Verbo + ...?
+                </p>
+                <div class="mt-4">
+                    <h4 class="text-lg font-bold text-[#FF3300]">Passo a Passo</h4>
+                    <ol class="list-decimal list-inside pl-4 mt-2 space-y-2 text-slate-300">
+                        <li>Comece com <span class="highlight-keyword">`Est-ce que`</span> (és que) (ou <span class="highlight-keyword">`Est-ce qu'`</span> (és qu') antes de uma vogal).</li>
+                        <li>Adicione o **sujeito** (je, tu, il, elle, on, nous, vous, ils, elles).</li>
+                        <li>Adicione o **verbo principal** na sua forma normal.</li>
+                        <li>Termine a frase e adicione o ponto de interrogação.</li>
+                    </ol>
+                    <div class="mt-6">
+                        <p class="font-bold text-lg text-[#FFFFCC] mb-2">Exemplos Adicionais:</p>
+                        <ul class="list-disc list-inside pl-4 space-y-4 text-slate-300">
+                            <li>
+                                <span class="language-fr">Français:</span> <span class="highlight-keyword">Est-ce que</span> (és que) vous parlez français?
+                                <br><span class="language-pt">Português:</span> Você fala francês?
+                                <br><span class="language-en">English:</span> Do you speak French?
+                            </li>
+                            <li>
+                                <span class="language-fr">Français:</span> <span class="highlight-keyword">Est-ce qu'</span>(és qu')il est brésilien?
+                                <br><span class="language-pt">Português:</span> Ele é brasileiro?
+                                <br><span class="language-en">English:</span> Is he Brazilian?
+                            </li>
+                            <li>
+                                <span class="language-fr">Français:</span> <span class="highlight-keyword">Est-ce que</span> (és que) vous travaillez ici?
+                                <br><span class="language-pt">Português:</span> Vocês trabalham aqui?
+                                <br><span class="language-en">English:</span> Do you work here?
+                            </li>
+                            <li>
+                                <span class="language-fr">Français:</span> <span class="highlight-keyword">Est-ce qu'</span>(és qu')elle est contente?
+                                <br><span class="language-pt">Português:</span> Ela está feliz?
+                                <br><span class="language-en">English:</span> Is she happy?
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#112240] rounded-xl p-6 border border-slate-700">
+                <p class="font-bold mb-2">Vamos tentar!</p>
+                <div class="flex items-center space-x-2">
+                    <input id="estCeQueInput" type="text" placeholder="Sua resposta aqui..." class="flex-grow p-3 bg-slate-800 border-2 border-slate-700 rounded-lg focus:outline-none focus:border-[#FF3300] text-white">
+                    <span class="text-lg text-[#FF3300] font-bold">vous travaillez ici? (vu travaiyê ici?)</span>
+                </div>
+                <div id="estCeQueFeedback" class="mt-4"></div>
+                <button onclick="checkAnswer('estCeQue')" class="btn btn-orange mt-4">Checar Minha Resposta</button>
+            </div>
+            <div id="estCeQueExamples" class="mt-6 hidden">
+                <p class="text-lg font-bold text-slate-200">Exemplos:</p>
+                <ul class="list-disc pl-5 space-y-2 mt-4 text-slate-300">
+                    <li><span class="text-[#FF3300]">Est-ce que</span> (és que) tu aimes le fromage? (Você gosta de queijo?)</li>
+                    <li><span class="text-[#FF3300]">Est-ce qu'</span>(és qu')il est brésilien? (Ele é brasileiro?)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECTION 3: L'INVERSION (formal) -->
+        <section class="lesson-card space-y-6">
+            <h2 class="text-3xl font-bold"><span class="gradient-text-3">3. <span class="highlight-keyword">L'Inversion</span> (l'inverssión): A Maneira Mais <span class="highlight-keyword">Formal</span></span></h2>
+            <p class="text-slate-300">
+                A <span class="highlight-keyword">inversão</span> (inverssión) é a forma mais <span class="highlight-keyword">formal</span> e é considerada muito elegante. É usada principalmente em documentos, literatura e em conversas com autoridades ou em situações muito educadas, como um discurso.
+            </p>
+            <p class="text-slate-300 font-bold">Quando usar:</p>
+            <ul class="list-disc list-inside pl-4 space-y-2 text-slate-300">
+                <li>Na escrita <span class="highlight-keyword">formal</span> (livros, artigos, cartas).</li>
+                <li>Em situações de negócios ou com figuras de autoridade.</li>
+                <li>Para ser extremamente educado e respeitoso.</li>
+            </ul>
+            <div class="bg-[#112240] rounded-xl p-6 border border-slate-700">
+                <p class="font-bold text-lg text-[#FFFFCC] mb-2">
+                    A Regra: Verbo + Hífen + Sujeito + ...?
+                </p>
+                <div class="mt-4">
+                    <h4 class="text-lg font-bold text-[#FF00FF]">Passo a Passo</h4>
+                    <ol class="list-decimal list-inside pl-4 mt-2 space-y-2 text-slate-300">
+                        <li>Comece com o **verbo conjugado**.</li>
+                        <li>Adicione um **hífen** (`-`).</li>
+                        <li>Adicione o **sujeito**.</li>
+                        <li>Termine a frase e adicione o ponto de interrogação.</li>
+                    </ol>
+                    <p class="font-bold text-lg text-[#FF3300] mt-4">Atenção!</p>
+                    <ul class="list-disc list-inside pl-4 mt-2 text-slate-300">
+                        <li>Quando o verbo termina em vogal e o sujeito é `il` (il), `elle` (el) ou `on` (on), adicione um <span class="highlight-keyword">`-t-`</span> entre o verbo e o sujeito para facilitar a pronúncia. Exemplo: `Parle-t-il?` (parl til?).</li>
+                    </ul>
+                    <div class="mt-6">
+                        <p class="font-bold text-lg text-[#FFFFCC] mb-2">Exemplos Adicionais:</p>
+                        <ul class="list-disc list-inside pl-4 space-y-4 text-slate-300">
+                            <li>
+                                <span class="language-fr">Français:</span> <span class="highlight-keyword">Parlez-vous</span> (parlê-vu) français?
+                                <br><span class="language-pt">Português:</span> Você fala francês?
+                                <br><span class="language-en">English:</span> Do you speak French?
+                            </li>
+                            <li>
+                                <span class="language-fr">Français:</span> <span class="highlight-keyword">Parle-t-il</span> (parl til) français?
+                                <br><span class="language-pt">Português:</span> Ele fala francês?
+                                <br><span class="language-en">English:</span> Does he speak French?
+                            </li>
+                            <li>
+                                <span class="language-fr">Français:</span> <span class="highlight-keyword">Avez-vous</span> (avê-vu) faim?
+                                <br><span class="language-pt">Português:</span> Você está com fome?
+                                <br><span class="language-en">English:</span> Are you hungry?
+                            </li>
+                            <li>
+                                <span class="language-fr">Français:</span> <span class="highlight-keyword">Sont-ils</span> (son til) brésiliens?
+                                <br><span class="language-pt">Português:</span> Eles são brasileiros?
+                                <br><span class="language-en">English:</span> Are they Brazilian?
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#112240] rounded-xl p-6 border border-slate-700">
+                <p class="font-bold mb-2">Seu desafio!</p>
+                <div class="flex items-center space-x-2">
+                    <input id="inversionInput" type="text" placeholder="Sua resposta aqui..." class="flex-grow p-3 bg-slate-800 border-2 border-slate-700 rounded-lg focus:outline-none focus:border-[#FF00FF] text-white">
+                    <span class="text-lg text-[#FF00FF] font-bold">êtes-vous brésilien? (étê-vu brésilien?)</span>
+                </div>
+                <div id="inversionFeedback" class="mt-4"></div>
+                <button onclick="checkAnswer('inversion')" class="btn btn-magenta mt-4">Checar Minha Resposta</button>
+            </div>
+            <div id="inversionExamples" class="mt-6 hidden">
+                <p class="text-lg font-bold text-slate-200">Parabéns! Outros exemplos:</p>
+                <ul class="list-disc pl-5 space-y-2 mt-4 text-slate-300">
+                    <li><span class="text-[#FF00FF]">Parlez-vous</span> (parlê-vu) inglês? (Você fala inglês?)</li>
+                    <li><span class="text-[#FF00FF]">Aimez-vous</span> (êmê-vu) le fromage? (Você gosta de queijo?)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECTION 4: LES MOTS INTERROGATIFS (WH- questions) -->
+        <section class="lesson-card space-y-6">
+            <h2 class="text-3xl font-bold"><span class="gradient-text-1">4. <span class="highlight-keyword">Les Mots Interrogatifs</span> (lê mo interogatiff): As Palavras de Pergunta</span></h2>
+            <p class="text-slate-300">
+                Para obter informações específicas, usamos palavras como <span class="highlight-keyword">`où`</span> (u) (onde), <span class="highlight-keyword">`quand`</span> (kan) (quando), <span class="highlight-keyword">`pourquoi`</span> (pourquoi) (porquê), <span class="highlight-keyword">`qui`</span> (ki) (quem), <span class="highlight-keyword">`que`</span> (que) (o quê) e <span class="highlight-keyword">`comment`</span> (coman) (como). Elas sempre vão no início da frase.
+            </p>
+            <p class="text-slate-300">
+                **Regra simples:** Palavra de Pergunta + uma das três estruturas acima.
+            </p>
+            <div class="bg-[#112240] rounded-xl p-6 border border-slate-700">
+                <p class="font-bold text-lg text-[#FFFFCC]">
+                    A Regra: Palavra de Pergunta + [Sua Estrutura de Pergunta Escolhida] + ...?
+                </p>
+                <div class="mt-4">
+                    <h4 class="text-lg font-bold text-[#FF00FF]">Passo a Passo</h4>
+                    <ol class="list-decimal list-inside pl-4 mt-2 space-y-2 text-slate-300">
+                        <li>Comece sempre com a **palavra de pergunta** (<span class="highlight-keyword">`où`</span> (u), <span class="highlight-keyword">`quand`</span> (kan), etc.).</li>
+                        <li>Escolha a **estrutura de pergunta** que você quer usar (<span class="highlight-keyword">Intonação</span>, <span class="highlight-keyword">`Est-ce que`</span> (és que) ou <span class="highlight-keyword">Inversão</span> (inverssión)).</li>
+                        <li>Combine a palavra de pergunta com a estrutura. Por exemplo: `Où` (u) + `est-ce que tu vas?` ou `Quand` (kan) + `partent-ils?`</li>
+                        <li>Termine a frase e adicione o ponto de interrogação.</li>
+                    </ol>
+                    <div class="mt-6">
+                        <p class="font-bold text-lg text-[#FFFFCC] mb-2">Exemplos Adicionais:</p>
+                        <ul class="list-disc list-inside pl-4 mt-2 space-y-2 text-slate-300">
+                            <li><span class="language-fr">Français:</span> <span class="highlight-keyword">Où est-ce que</span> (u és que) tu habites? <span class="language-pt">Português:</span> (Onde você mora?)</li>
+                            <li><span class="language-fr">Français:</span> <span class="highlight-keyword">Quand partez-vous</span> (kan partê-vu)? <span class="language-pt">Português:</span> (Quando vocês partem?)</li>
+                            <li><span class="language-fr">Français:</span> <span class="highlight-keyword">Pourquoi</span> (pourquoi) il est parti? (il ê parti?) <span class="language-pt">Português:</span> (Por que ele foi embora?) - com entonação</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-[#112240] rounded-xl p-6 border border-slate-700">
+                <p class="font-bold mb-2">Vamos praticar!</p>
+                <div class="flex items-center space-x-2">
+                    <input id="whInput" type="text" placeholder="Sua resposta aqui..." class="flex-grow p-3 bg-slate-800 border-2 border-slate-700 rounded-lg focus:outline-none focus:border-[#FF00FF] text-white">
+                    <span class="text-lg text-[#FF00FF] font-bold">vous allez? (vu zalê?)</span>
+                </div>
+                <div id="whFeedback" class="mt-4"></div>
+                <button onclick="checkAnswer('wh')" class="btn btn-magenta mt-4">Checar Minha Resposta</button>
+            </div>
+            <div id="whExamples" class="mt-6 hidden">
+                <p class="text-lg font-bold text-slate-200">Ótimo! A palavra mais comum aqui é <span class="highlight-keyword">"Où"</span> (u), para perguntar "Onde você vai?".</p>
+            </div>
+        </section>
+
+        <!-- NEW SECTION: DO'S AND DON'TS TABLE -->
+        <section class="lesson-card space-y-8">
+            <h2 class="text-3xl font-bold"><span class="gradient-text-1">Resumo Rápido: Do's and Don'ts para Perguntas</span></h2>
+            <p class="text-slate-300">
+                Use esta tabela como um guia rápido para garantir que suas perguntas em francês estejam sempre corretas!
+            </p>
+            <div class="flex flex-col md:flex-row space-y-8 md:space-y-0 md:space-x-8">
+                <!-- DO'S Column -->
+                <div class="flex-1 bg-green-900 bg-opacity-30 p-6 rounded-xl border border-green-800">
+                    <h3 class="text-2xl font-bold mb-4 text-green-400">✅ Do's (O que fazer)</h3>
+                    <ul class="list-disc pl-5 space-y-4 text-slate-300">
+                        <li>Use a <span class="highlight-keyword">entonação</span> (intonassión) para perguntas informais (fala do dia a dia).</li>
+                        <li>Sempre use <span class="highlight-keyword">`Est-ce que`</span> (és que) para uma forma <span class="highlight-keyword">neutra</span> e segura de fazer perguntas.</li>
+                        <li>Em situações <span class="highlight-keyword">formais</span>, use a <span class="highlight-keyword">inversão</span> (inverssión) do sujeito e verbo.</li>
+                        <li>Coloque as palavras de pergunta (<span class="highlight-keyword">`où`</span> (u), <span class="highlight-keyword">`quand`</span> (kan), etc.) no início da frase.</li>
+                        <li>Lembre-se de adicionar um <span class="highlight-keyword">`-t-`</span> para a <span class="highlight-keyword">inversão</span> (inverssión) quando necessário.</li>
+                    </ul>
+                </div>
+                <!-- DON'TS Column -->
+                <div class="flex-1 bg-red-900 bg-opacity-30 p-6 rounded-xl border border-red-800">
+                    <h3 class="text-2xl font-bold mb-4 text-red-400">❌ Don'ts (O que não fazer)</h3>
+                    <ul class="list-disc pl-5 space-y-4 text-slate-300">
+                        <li><span class="highlight-keyword">Não</span> use <span class="highlight-keyword">`Est-ce que`</span> (és que) e <span class="highlight-keyword">`inversão`</span> (inverssión) na mesma frase.</li>
+                        <li><span class="highlight-keyword">Não</span> use <span class="highlight-keyword">`do`</span> ou <span class="highlight-keyword">`did`</span> como tradução para <span class="highlight-keyword">`Est-ce que`</span> (és que). Eles não existem em francês.</li>
+                        <li><span class="highlight-keyword">Não</span> coloque as palavras de pergunta no final da frase.</li>
+                        <li><span class="highlight-keyword">Não</span> misture o português e o francês diretamente.</li>
+                        <li><span class="highlight-keyword">Não</span> se esqueça do hífen na inversão.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW EXERCISE SECTION: REORDER QUESTIONS -->
+        <section class="lesson-card space-y-8">
+            <h2 class="text-3xl font-bold"><span class="gradient-text-3">Exercício: Reorganize as Perguntas</span></h2>
+            <p class="text-slate-300">
+                Agora é sua vez! Organize as palavras para formar a pergunta correta em francês.
+            </p>
+            
+            <div id="questions-container" class="space-y-12">
+                <!-- Questions will be dynamically generated here -->
+            </div>
+        </section>
+        
+        <!-- NEW SECTION: MULTIPLE CHOICE QUIZ -->
+        <section class="lesson-card space-y-8">
+            <h2 class="text-3xl font-bold"><span class="gradient-text-2">Quiz: Teste seu Conhecimento!</span></h2>
+            <p class="text-slate-300">
+                Escolha a melhor opção para completar a pergunta. Boa sorte!
+            </p>
+            <div id="quiz-container" class="space-y-6">
+                <!-- Quiz questions and options will be dynamically rendered here -->
+            </div>
+            <div id="quiz-feedback" class="text-center font-bold text-xl mt-4"></div>
+            <div class="flex justify-center mt-6">
+                <button id="next-quiz-btn" class="btn btn-orange hidden">Próxima Pergunta</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global variables provided by the Canvas environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db = null;
+        let auth = null;
+        let userId = null;
+        let isAuthReady = false;
+
+        // Initialize Firebase
+        if (firebaseConfig.apiKey) {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+        }
+
+        // Authentication State Listener
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                userId = user.uid;
+                isAuthReady = true;
+
+                // Start listening for real-time progress updates
+                const userDocRef = doc(db, `/artifacts/${appId}/users/${userId}/lessons/french-lesson`);
+                onSnapshot(userDocRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        const data = docSnap.data();
+                        if (data.estCeQueComplete) {
+                            document.getElementById('estCeQueExamples').classList.remove('hidden');
+                        }
+                        if (data.inversionComplete) {
+                            document.getElementById('inversionExamples').classList.remove('hidden');
+                        }
+                        if (data.whComplete) {
+                            document.getElementById('whExamples').classList.remove('hidden');
+                        }
+                    }
+                });
+
+            } else {
+                // If no user, sign in anonymously to get a user ID
+                try {
+                    if (initialAuthToken) {
+                        await signInWithCustomToken(auth, initialAuthToken);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (error) {
+                    console.error("Error during anonymous sign-in:", error);
+                }
+            }
+        });
+
+        const saveProgress = async (lessonName) => {
+            if (!isAuthReady) return;
+            try {
+                const userDocRef = doc(db, `/artifacts/${appId}/users/${userId}/lessons/french-lesson`);
+                await setDoc(userDocRef, { [lessonName]: true }, { merge: true });
+            } catch (error) {
+                console.error("Error saving progress:", error);
+            }
+        };
+
+        window.checkAnswer = function(section) {
+            const inputElement = document.getElementById(section + 'Input');
+            const feedbackElement = document.getElementById(section + 'Feedback');
+            const examplesElement = document.getElementById(section + 'Examples');
+            const answer = inputElement.value.trim().toLowerCase();
+
+            let correctAnswer;
+            let feedbackText;
+
+            if (section === 'estCeQue') {
+                correctAnswer = 'est-ce que';
+            } else if (section === 'inversion') {
+                correctAnswer = 'êtes';
+            } else if (section === 'wh') {
+                correctAnswer = 'où';
+            }
+
+            if (answer === correctAnswer) {
+                feedbackText = `<p class="text-green-400 font-bold">Você acertou! C'est correct! Bravo! (sê corréc! bravô!)</p>`;
+                examplesElement.classList.remove('hidden');
+                saveProgress(section + 'Complete');
+            } else {
+                feedbackText = `<p class="text-red-400 font-bold">Não está certo. Tente novamente! A resposta correta é '${correctAnswer}'.</p>`;
+            }
+
+            feedbackElement.innerHTML = feedbackText;
+        };
+        
+        // New function to toggle Portuguese explanation
+        window.toggleExplanation = function(id, button) {
+            const element = document.getElementById(id);
+            const arrow = button.querySelector('svg');
+            element.classList.toggle('hidden');
+            if (element.classList.contains('hidden')) {
+                arrow.classList.remove('rotate-90');
+            } else {
+                arrow.classList.add('rotate-90');
+            }
+        };
+
+        // --- EXERCISE LOGIC ---
+        const questions = [
+            {
+                portuguese: "Você fala francês?",
+                scrambled: ["français?", "vous", "parlez", "Est-ce que"],
+                correct: ["Est-ce que", "vous", "parlez", "français?"]
+            },
+            {
+                portuguese: "Onde você mora?",
+                scrambled: ["habitez-", "Où", "vous?"],
+                correct: ["Où", "habitez-", "vous?"]
+            },
+            {
+            portuguese: "Você pode me ajudar?",
+            scrambled: ["m'aider?", "vous", "pouvez", "Est-ce que"],
+            correct: ["Est-ce que", "vous", "pouvez", "m'aider?"]
+            },
+            {
+                portuguese: "Quando eles partem?",
+                scrambled: ["ils", "partent?", "Quand"],
+                correct: ["Quand", "partent-", "ils?"]
+            },
+            {
+                portuguese: "Ele é francês?",
+                scrambled: ["français?", "Est-ce qu'", "il", "est"],
+                correct: ["Est-ce qu'", "il", "est", "français?"]
+            },
+            {
+                portuguese: "Por que você está rindo?",
+                scrambled: ["vous", "rirez?", "Est-ce que", "Pourquoi"],
+                correct: ["Pourquoi", "est-ce que", "vous", "rirez?"]
+            },
+            {
+                portuguese: "Ela é bonita?",
+                scrambled: ["belle?", "elle", "est", "Est-ce qu'"],
+                correct: ["Est-ce qu'", "elle", "est", "belle?"]
+            },
+            {
+                portuguese: "O que você faz?",
+                scrambled: ["faites-", "Que", "vous?"],
+                correct: ["Que", "faites-", "vous?"]
+            },
+            {
+                portuguese: "Onde está o meu livro?",
+                scrambled: ["est", "mon", "livre?", "Où"],
+                correct: ["Où", "est", "mon", "livre?"]
+            },
+            {
+                português: "Nós devemos ir?",
+                scrambled: ["aller?", "nous", "devons", "Est-ce que"],
+                correct: ["Est-ce que", "nous", "devons", "aller?"]
+            },
+            {
+                portuguese: "Você está feliz?",
+                scrambled: ["vous", "heureux?", "êtes"],
+                correct: ["êtes", "vous", "heureux?"]
+            },
+            {
+                portuguese: "Quando eles chegam?",
+                scrambled: ["ils", "arrivent?", "Quand"],
+                correct: ["Quand", "arrivent-", "ils?"]
+            },
+            {
+                portuguese: "O que é isso?",
+                scrambled: ["est-ce", "que", "Qu'"],
+                correct: ["Qu'est-ce", "que", "c'est?"]
+            },
+            {
+                portuguese: "Como você se chama?",
+                scrambled: ["vous", "vous", "appelez?", "Comment"],
+                correct: ["Comment", "vous", "appelez-vous?"]
+            }
+        ];
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function createExercise(question, index) {
+            const container = document.createElement('div');
+            container.className = 'bg-slate-900 bg-opacity-50 p-6 rounded-lg border border-slate-700 space-y-4';
+
+            const portugueseText = document.createElement('p');
+            portugueseText.className = 'text-slate-300 italic';
+            portugueseText.textContent = `${index + 1}. (${question.portuguese})`;
+            container.appendChild(portugueseText);
+
+            const sentenceContainer = document.createElement('div');
+            sentenceContainer.className = 'sentence-container';
+            container.appendChild(sentenceContainer);
+
+            const wordsContainer = document.createElement('div');
+            wordsContainer.className = 'flex flex-wrap gap-2 mt-4';
+            container.appendChild(wordsContainer);
+            
+            const shuffledWords = shuffleArray([...question.scrambled]);
+            shuffledWords.forEach(word => {
+                const wordBtn = document.createElement('button');
+                wordBtn.className = 'word-button';
+                wordBtn.textContent = word;
+                wordsContainer.appendChild(wordBtn);
+
+                wordBtn.addEventListener('click', () => {
+                    sentenceContainer.appendChild(wordBtn);
+                });
+            });
+
+            const buttonContainer = document.createElement('div');
+            buttonContainer.className = 'flex space-x-2 mt-4';
+            const checkBtn = document.createElement('button');
+            checkBtn.className = 'btn btn-magenta';
+            checkBtn.textContent = 'Checar Resposta';
+            checkBtn.addEventListener('click', () => checkReorderAnswer(sentenceContainer, question.correct, feedbackText));
+            
+            const resetBtn = document.createElement('button');
+            resetBtn.className = 'btn btn-orange';
+            resetBtn.textContent = 'Reiniciar';
+            resetBtn.addEventListener('click', () => resetExercise(wordsContainer, sentenceContainer, shuffledWords, feedbackText));
+
+            const feedbackText = document.createElement('div');
+            feedbackText.className = 'mt-4 text-center';
+            
+            buttonContainer.appendChild(checkBtn);
+            buttonContainer.appendChild(resetBtn);
+            container.appendChild(buttonContainer);
+            container.appendChild(feedbackText);
+
+            return container;
+        }
+
+        function resetExercise(wordsContainer, sentenceContainer, shuffledWords, feedbackText) {
+            sentenceContainer.innerHTML = '';
+            wordsContainer.innerHTML = '';
+            shuffledWords.forEach(word => {
+                const wordBtn = document.createElement('button');
+                wordBtn.className = 'word-button';
+                wordBtn.textContent = word;
+                wordsContainer.appendChild(wordBtn);
+                wordBtn.addEventListener('click', () => {
+                    sentenceContainer.appendChild(wordBtn);
+                });
+            });
+            feedbackText.innerHTML = '';
+        }
+
+        function checkReorderAnswer(sentenceContainer, correctWords, feedbackElement) {
+            const userWords = Array.from(sentenceContainer.children).map(btn => btn.textContent);
+            const isCorrect = userWords.join(' ') === correctWords.join(' ');
+            if (isCorrect) {
+                feedbackElement.innerHTML = `<p class="text-green-400 font-bold">Correto! Parabéns!</p>`;
+                Array.from(sentenceContainer.children).forEach(btn => btn.classList.add('correct'));
+            } else {
+                feedbackElement.innerHTML = `<p class="text-red-400 font-bold">Incorreto. Tente novamente!</p>`;
+                Array.from(sentenceContainer.children).forEach(btn => btn.classList.add('incorrect'));
+                setTimeout(() => {
+                    Array.from(sentenceContainer.children).forEach(btn => btn.classList.remove('incorrect'));
+                }, 1000);
+            }
+        }
+
+        // --- NEW QUIZ LOGIC ---
+        const quizzes = [
+            {
+                question: "Qual é a forma mais formal de 'Você está com fome?'?",
+                options: ["Tu as faim?", "Est-ce que tu as faim?", "As-tu faim?"],
+                answer: "As-tu faim?"
+            },
+            {
+                question: "Qual opção usa a estrutura 'Est-ce que'?",
+                options: ["Où sont-ils?", "Vous parlez?", "Est-ce que vous parlez?"],
+                answer: "Est-ce que vous parlez?"
+            },
+            {
+                question: "Qual forma de pergunta é mais comum no dia a dia com amigos?",
+                options: ["Inversão", "Entonação", "Est-ce que"],
+                answer: "Entonação"
+            },
+            {
+                question: "Como você pergunta 'Quando você parte?' usando inversão?",
+                options: ["Quand est-ce que tu pars?", "Quand pars-tu?", "Tu pars quand?"],
+                answer: "Quand pars-tu?"
+            },
+            {
+                question: "Qual é a tradução mais próxima para 'Are you okay?' usando 'Est-ce que'?",
+                options: ["Est-ce que tu vas bien?", "Vas-tu bien?", "Tu vas bien?"],
+                answer: "Est-ce que tu vas bien?"
+            },
+            {
+                question: "Qual a tradução mais formal para 'Você está feliz?' usando inversão?",
+                options: ["Es-tu heureux?", "Est-ce que tu es heureux?", "Êtes-vous heureux?"],
+                answer: "Êtes-vous heureux?"
+            },
+            {
+                question: "Complete a frase: '___ est-ce que vous allez?'",
+                options: ["Comment", "Où", "Quand"],
+                answer: "Où"
+            },
+            {
+                question: "Como você pergunta 'Eles trabalham aqui?' de forma neutra?",
+                options: ["Travaillent-ils ici?", "Ils travaillent ici?", "Est-ce qu'ils travaillent ici?"],
+                answer: "Est-ce qu'ils travaillent ici?"
+            },
+            {
+                question: "Qual a forma mais casual de perguntar 'Você gosta de queijo?'?",
+                options: ["Aimez-vous le fromage?", "Tu aimes le fromage?", "Est-ce que tu aimes le fromage?"],
+                answer: "Tu aimes le fromage?"
+            },
+            {
+                question: "Qual é a forma correta de inversão para 'il'?",
+                options: ["Parle-il?", "Parle-t-il?", "Parles-t-il?"],
+                answer: "Parle-t-il?"
+            },
+            {
+                question: "Complete a frase para perguntar 'Quando você parte?': 'Quand ___ pars?'",
+                options: ["est-ce que tu", "pars-tu", "tu"],
+                answer: "est-ce que tu"
+            },
+            {
+                question: "Qual é a tradução mais formal de 'Como ele se chama?'?",
+                options: ["Comment il s'appelle?", "Comment est-ce qu'il s'appelle?", "Comment s'appelle-t-il?"],
+                answer: "Comment s'appelle-t-il?"
+            },
+            {
+                question: "A frase 'Vous êtes professeur?' utiliza qual método?",
+                options: ["Est-ce que", "Inversão", "Entonação"],
+                answer: "Entonação"
+            },
+            {
+                question: "Qual palavra de pergunta significa 'Por quê?'?",
+                options: ["Qui", "Où", "Pourquoi"],
+                answer: "Pourquoi"
+            },
+            {
+                question: "Como perguntar 'Você tem um gato?' de forma neutra?",
+                options: ["As-tu un chat?", "Est-ce que tu as un chat?", "Tu as un chat?"],
+                answer: "Est-ce que tu as un chat?"
+            },
+            {
+                question: "Complete: '___ est ta couleur préférée?'",
+                options: ["Où", "Quelle", "Comment"],
+                answer: "Quelle"
+            },
+            {
+                question: "Qual das frases é uma pergunta de inversão correta?",
+                options: ["Nous allons?", "Allons-nous?", "Est-ce que nous allons?"],
+                answer: "Allons-nous?"
+            },
+            {
+                question: "Como você pergunta 'Você pode nadar?' informalmente?",
+                options: ["Peux-tu nager?", "Tu peux nager?", "Est-ce que tu peux nager?"],
+                answer: "Tu peux nager?"
+            },
+            {
+                question: "'Combien de livres as-tu?' utiliza qual estrutura de pergunta?",
+                options: ["Entonação", "Est-ce que", "Inversão"],
+                answer: "Inversão"
+            },
+            {
+                question: "Como se pergunta 'Que horas são?'?",
+                options: ["Quelle heure est-il?", "Il est quelle heure?", "Est-ce que il est quelle heure?"],
+                answer: "Quelle heure est-il?"
+            },
+            {
+                question: "Qual das opções é uma pergunta com entonação?",
+                options: ["Quand partez-vous?", "Vous partez quand?", "Est-ce que vous partez quand?"],
+                answer: "Vous partez quand?"
+            },
+            {
+                question: "Complete a pergunta: 'Comment ___ t'appelles?'",
+                options: ["est-ce que tu", "t'", "tu"],
+                answer: "t'"
+            },
+            {
+                question: "Qual é a forma correta de 'Ele fala?' usando inversão?",
+                options: ["Parle-il?", "Parle-t-il?", "Est-ce qu'il parle?"],
+                answer: "Parle-t-il?"
+            },
+            {
+                question: "A frase 'Onde você vai?' em francês seria mais comumente dita como:",
+                options: ["Où est-ce que tu vas?", "Où vas-tu?", "Tu vas où?"],
+                answer: "Où est-ce que tu vas?"
+            },
+            {
+                question: "Qual palavra de pergunta significa 'Como?'?",
+                options: ["Pourquoi", "Comment", "Quand"],
+                answer: "Comment"
+            }
+        ];
+
+
+        let currentQuizIndex = 0;
+        const quizContainer = document.getElementById('quiz-container');
+        const nextQuizBtn = document.getElementById('next-quiz-btn');
+        const quizFeedback = document.getElementById('quiz-feedback');
+
+        function renderQuiz() {
+            if (currentQuizIndex >= quizzes.length) {
+                quizContainer.innerHTML = '<p class="text-green-400 text-2xl font-bold text-center">Parabéns! Você completou o quiz!</p>';
+                nextQuizBtn.classList.add('hidden');
+                return;
+            }
+
+            const currentQuiz = quizzes[currentQuizIndex];
+            quizContainer.innerHTML = `
+                <p class="text-xl font-bold mb-4">${currentQuiz.question}</p>
+                <div class="flex flex-col space-y-4">
+                    ${currentQuiz.options.map(option => `
+                        <button class="quiz-option" data-answer="${option}">${option}</button>
+                    `).join('')}
+                </div>
+            `;
+            quizFeedback.textContent = '';
+            nextQuizBtn.classList.add('hidden');
+
+            document.querySelectorAll('.quiz-option').forEach(button => {
+                button.addEventListener('click', handleQuizClick);
+            });
+        }
+
+        function handleQuizClick(event) {
+            const selectedOption = event.target;
+            const selectedAnswer = selectedOption.dataset.answer;
+            const correctAnswer = quizzes[currentQuizIndex].answer;
+
+            document.querySelectorAll('.quiz-option').forEach(button => {
+                button.classList.remove('incorrect');
+                button.classList.remove('correct');
+                button.disabled = true;
+                if (button.dataset.answer === correctAnswer) {
+                    button.classList.add('correct');
+                }
+            });
+
+            if (selectedAnswer === correctAnswer) {
+                quizFeedback.innerHTML = `<p class="text-green-400">Correto! Très bien! (tré bién!)</p>`;
+            } else {
+                selectedOption.classList.add('incorrect');
+                quizFeedback.innerHTML = `<p class="text-red-400">Incorreto. A resposta correta está destacada em verde.</p>`;
+            }
+            nextQuizBtn.classList.remove('hidden');
+        }
+
+        nextQuizBtn.addEventListener('click', () => {
+            currentQuizIndex++;
+            renderQuiz();
+        });
+
+        window.onload = () => {
+            const questionsContainer = document.getElementById('questions-container');
+            questions.forEach((q, index) => {
+                questionsContainer.appendChild(createExercise(q, index));
+            });
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
